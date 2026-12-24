@@ -1,0 +1,271 @@
+:root {
+  --bg-deep: #4A0E17;
+  --bg-mid: #50121A;
+  --bg-card: rgba(58, 10, 17, 0.72);
+  --bg-card-solid: #3D0B12;
+  --cream: #F5EFE6;
+  --cream-soft: rgba(245, 239, 230, 0.72);
+  --cream-line: rgba(245, 239, 230, 0.38);
+  --gold: #E5C185;
+  --gold-soft: rgba(229, 193, 133, 0.55);
+  --gold-line: rgba(229, 193, 133, 0.45);
+  --font-script: 'Pinyon Script', cursive;
+  --font-serif-caps: 'Cinzel', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, #5e1520 0%, var(--bg-mid) 42%, var(--bg-deep) 100%);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura sutil de papel antigo + ruído de película */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+}
+
+/* Poeira estelar dourada/creme muito discreta */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(229, 193, 133, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 72%, rgba(245, 239, 230, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 12%, rgba(229, 193, 133, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67% 32%, rgba(245, 239, 230, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 84% 21%, rgba(229, 193, 133, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 68%, rgba(245, 239, 230, 0.32) 50%, transparent 100%),
+    radial-gradient(1px 1px at 16% 88%, rgba(229, 193, 133, 0.38) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 56% 84%, rgba(245, 239, 230, 0.28) 50%, transparent 100%),
+    radial-gradient(1px 1px at 76% 92%, rgba(229, 193, 133, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 36% 42%, rgba(245, 239, 230, 0.22) 50%, transparent 100%),
+    radial-gradient(1px 1px at 62% 58%, rgba(229, 193, 133, 0.28) 50%, transparent 100%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Tipografia */
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--cream);
+}
+
+.font-caps {
+  font-family: var(--font-serif-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.font-editorial {
+  font-family: var(--font-body);
+}
+
+/* Moldura dupla Art Déco */
+.ornate-frame {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--cream-line);
+  padding: 6px;
+}
+
+.ornate-frame-inner {
+  position: relative;
+  border: 1px solid rgba(229, 193, 133, 0.32);
+  padding: 28px 24px;
+}
+
+.ornate-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--gold);
+  pointer-events: none;
+}
+
+.ornate-corner.tl { top: -1px; left: -1px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+.ornate-corner.tr { top: -1px; right: -1px; border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+.ornate-corner.bl { bottom: -1px; left: -1px; border-bottom: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); }
+.ornate-corner.br { bottom: -1px; right: -1px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); }
+
+/* Separador ornamental */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--gold);
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.diamond {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.diamond-filled {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Botões minimalistas contornados */
+.ghost-btn {
+  font-family: var(--font-serif-caps);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid var(--cream-line);
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ghost-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: rgba(229, 193, 133, 0.12);
+  color: var(--cream);
+}
+
+.ghost-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ghost-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ghost-btn-gold {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(229, 193, 133, 0.08);
+}
+
+.ghost-btn-gold:hover:not(:disabled) {
+  background: var(--gold);
+  color: #36080f;
+}
+
+.ghost-btn-active {
+  border-color: var(--gold);
+  background: rgba(229, 193, 133, 0.2);
+  color: var(--cream);
+}
+
+/* Campos de texto vintage */
+.vintage-input {
+  width: 100%;
+  background: rgba(40, 6, 12, 0.65);
+  border: 1px solid var(--cream-line);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.vintage-input::placeholder {
+  color: rgba(245, 239, 230, 0.42);
+}
+
+.vintage-input:focus {
+  border-color: var(--gold);
+}
+
+/* Emblema VS em losango */
+.vs-diamond {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gold);
+  background: var(--bg-card-solid);
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px rgba(74, 14, 23, 0.85), 0 0 0 5px rgba(245, 239, 230, 0.28);
+  flex-shrink: 0;
+}
+
+.vs-diamond span {
+  transform: rotate(-45deg);
+  font-family: var(--font-serif-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+/* Roleta de desempate */
+@keyframes wheel-pulse {
+  0%, 100% { border-color: var(--gold); }
+  50% { border-color: var(--cream); }
+}
+
+.wheel-spinning {
+  animation: wheel-pulse 0.25s infinite ease-in-out;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(40, 6, 12, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 193, 133, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 193, 133, 0.6);
+}
